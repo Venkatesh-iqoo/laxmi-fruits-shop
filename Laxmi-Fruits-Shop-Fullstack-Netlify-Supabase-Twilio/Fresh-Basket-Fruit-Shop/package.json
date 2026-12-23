@@ -1,0 +1,10 @@
+{
+  "name": "laxmi-fruits-shop-fullstack",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Laxmi Fruits Shop frontend with Netlify Functions, Supabase admin authentication and Twilio Verify password reset",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  }
+}

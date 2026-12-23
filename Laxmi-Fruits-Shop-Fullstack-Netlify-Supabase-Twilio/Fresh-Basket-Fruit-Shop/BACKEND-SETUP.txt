@@ -1,0 +1,151 @@
+LAXMI FRUITS SHOP - BACKEND + FRONTEND PUBLISH GUIDE
+====================================================
+
+READ THIS FIRST
+---------------
+This package contains the website frontend and Netlify Functions backend.
+Netlify hosts the frontend and backend functions in one project. Supabase
+provides the admin account and a small database table for OTP request limiting.
+Twilio Verify sends and checks the SMS OTP.
+
+The backend will NOT send a real OTP until the Supabase, Twilio and Netlify
+settings below are completed. Do not test repeatedly before configuration.
+
+A. SUPABASE SETUP (DATABASE + ADMIN ACCOUNT)
+--------------------------------------------
+Have the shop owner or parent / guardian create and manage this account.
+
+1. Open https://supabase.com/ and create a project.
+2. When the project is ready, open SQL Editor in the Supabase dashboard.
+3. Open database/schema.sql from this ZIP, copy all of its SQL, paste it into a
+   new SQL query in Supabase, and run it. This creates the OTP rate-limit table.
+4. Open Authentication > Users and create one user for the shop administrator.
+   Set an admin email address and a strong password. Save them safely.
+5. Open the new user details and copy the user's UUID / ID.
+6. In Project Settings > API (or the API Keys section), copy:
+   - Project URL
+   - anon / publishable key
+   - service_role / secret key
+
+IMPORTANT: The service_role key is secret. Only add it in Netlify environment
+variables. Never put it in HTML, JavaScript, GitHub or a screenshot.
+
+B. TWILIO VERIFY SETUP (REAL SMS OTP)
+-------------------------------------
+Have the shop owner or parent / guardian create and manage this account and any
+billing. SMS usage may be chargeable and delivery depends on provider approval,
+account status and destination-country requirements.
+
+1. Open https://www.twilio.com/ and create / verify an account.
+2. In the Twilio Console, create a Verify Service.
+3. Choose SMS as the verification channel and set the code length to 6 digits.
+4. Copy the Account SID, Auth Token and Verify Service SID.
+5. The admin reset number for this project is +916304130391. It is configured
+   server-side in Netlify; visitors cannot choose another destination number.
+
+Keep the Twilio Auth Token secret. Never place it in the frontend or GitHub.
+
+C. UPLOAD THE PROJECT SOURCE TO GITHUB
+--------------------------------------
+Use GitHub because this project must be built by Netlify so its backend
+Functions are deployed together with the frontend. A simple static drag-and-drop
+publish is not the recommended workflow for this full-stack package.
+
+1. Extract Laxmi-Fruits-Shop-Fullstack-Netlify-Supabase-Twilio.zip.
+2. Open the extracted Fresh-Basket-Fruit-Shop folder.
+3. Create a new repository on https://github.com/ . A private repository is
+   recommended for the shop's source code.
+4. Open that repository and choose Add file > Upload files.
+5. Upload the CONTENTS of the Fresh-Basket-Fruit-Shop folder. The repository
+   root must directly show these items: public, netlify, database,
+   netlify.toml, package.json, .gitignore and BACKEND-SETUP.txt.
+6. Commit / save the files. Do NOT upload a real .env file or secret keys.
+
+D. CONNECT THE REPOSITORY TO YOUR EXISTING NETLIFY PROJECT
+----------------------------------------------------------
+1. Sign in to https://app.netlify.com/ .
+2. Open the existing project named laxmifruitsshop.
+3. Open the repository / continuous-deployment settings and choose Link to
+   repository / Connect to Git.
+4. Select GitHub, authorize Netlify, then select the repository you just created.
+5. Keep the build settings from netlify.toml. They should be:
+      Build command: (leave blank)
+      Publish directory: public
+      Functions directory: netlify/functions
+6. Save / link the repository. Netlify should start a build and deploy.
+
+If Netlify asks for a base directory, leave it at the repository root. Do not
+choose public as the base directory, because the backend folder is outside it.
+
+E. ADD PRIVATE ENVIRONMENT VARIABLES IN NETLIFY
+------------------------------------------------
+In the Netlify project open Project configuration > Environment variables and
+add each name with the value from the corresponding service:
+
+SUPABASE_URL                  Supabase Project URL
+SUPABASE_ANON_KEY             Supabase anon / publishable key
+SUPABASE_SERVICE_ROLE_KEY     Supabase service_role / secret key
+ADMIN_AUTH_EMAIL              Exact email of the Supabase admin user
+ADMIN_AUTH_USER_ID            UUID / ID of that Supabase admin user
+ADMIN_RESET_PHONE             +916304130391
+ADMIN_SESSION_SECRET          A new random secret at least 32 characters long
+TWILIO_ACCOUNT_SID            Twilio Account SID
+TWILIO_AUTH_TOKEN             Twilio Auth Token
+TWILIO_VERIFY_SERVICE_SID     Twilio Verify Service SID (starts with VA)
+
+Generate ADMIN_SESSION_SECRET using a password manager's random generator, or
+ask the shop owner / guardian to generate one. Keep it private and do not reuse
+an account password.
+
+Do NOT store any of these values in the public/ folder or commit them to GitHub.
+
+F. REDEPLOY AND TEST
+--------------------
+1. After saving all environment variables, trigger a fresh production deploy in
+   Netlify (Deploys > Trigger deploy > Deploy site, if shown).
+2. Wait for the deployment to finish successfully.
+3. Open this backend health address:
+   https://laxmifruitsshop.netlify.app/.netlify/functions/backend-health
+   It should return JSON with status "netlify-functions-deployed".
+   backendConfigured should be true and missingVariableNames should be []
+   after all environment variables are added. This checks only that variables
+   exist; it does not prove SMS delivery works.
+4. Open https://laxmifruitsshop.netlify.app/admin.html
+5. Sign in with the admin email/password created in Supabase.
+6. Open Forgot Password? and choose Send OTP. Check the registered admin phone.
+7. Enter the 6-digit code and set the new password. Log in with the new password.
+8. Test Logout and Change admin password.
+
+If the health address returns 404, the functions were not deployed. Check that
+netlify.toml is in the repository root, the Netlify base directory is the repo
+root, and the deploy log shows Functions were built.
+
+If backendConfigured is false, add the missing environment variables shown by
+the endpoint, save them in Netlify and redeploy.
+
+If backendConfigured is true but Send OTP fails, check Twilio Verify settings,
+account status, destination-phone format, billing and the Netlify function logs.
+Also confirm database/schema.sql was run successfully in Supabase.
+
+G. EXISTING WEBSITE FEATURES AND DATA
+-------------------------------------
+The current frontend keeps the existing fruit list, choose-by-quantity options,
+cart, WhatsApp order flow, shop pages and admin product/settings screens.
+Product changes, photos and shop settings still live in the browser's
+localStorage on the device that made the change. They do not synchronize between
+phones/computers. The WhatsApp order is sent to the shop but is not saved in a
+cloud order database in this package.
+
+The earlier browser-only password is not used. Supabase Auth manages the admin
+password. The cloud password minimum in this package is 6 characters; choose a
+longer password with mixed character types for better security.
+
+SECURITY CHECKLIST
+------------------
+- Never paste API keys, passwords or Twilio tokens into a public chat.
+- Never put service_role or Twilio Auth Token in client-side JavaScript.
+- Keep the GitHub repository private where practical.
+- Have the shop owner / parent / guardian manage third-party accounts and
+  billing.
+- Do not hand over the site as production-ready until login, OTP sending,
+  OTP verification, password reset and a fresh login have all been tested.

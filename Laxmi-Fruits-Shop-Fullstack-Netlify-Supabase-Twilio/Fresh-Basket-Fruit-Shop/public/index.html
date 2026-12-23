@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Laxmi Fruits Shop - fresh fruits delivered with care.">
+  <title>Laxmi Fruits Shop | Fresh Fruits, Every Day</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="logo" href="index.html"><span class="logo-mark">🍃</span> Fresh<span>Basket</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a class="active" href="#home">Home</a>
+        <a href="#products">Shop fruits</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a class="admin-nav-link" href="admin.html">Admin Login</a>
+      </div>
+      <a class="cart-button" href="#cart">🛒 <span>Cart</span> <b id="cartCount">0</b></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">NATURALLY GOOD • FRESH EVERY DAY</p>
+          <h1>A little more <em>freshness</em> in every day.</h1>
+          <p class="hero-text">Discover delicious, handpicked fruits for your home. Fresh choices, friendly service and easy ordering.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#products">Shop fruits <span>→</span></a>
+            <a class="text-link" href="about.html">Get to know us</a>
+          </div>
+          <div class="hero-note"><span class="note-icon">✓</span> Carefully selected • Packed with care</div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a basket of fresh fruit">
+          <div class="sun-shape"></div>
+          <div class="hero-circle">
+            <div class="fruit fruit-apple">🍎</div><div class="fruit fruit-orange">🍊</div>
+            <div class="fruit fruit-grapes">🍇</div><div class="fruit fruit-banana">🍌</div>
+            <div class="fruit fruit-pear">🍐</div>
+            <div class="basket">FRESH<br>DAILY</div>
+          </div>
+          <div class="floating-tag">100%<small>FRUITY GOODNESS</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div class="container benefit-grid">
+        <div><span>🌱</span><p><strong>Fresh picks</strong><small>Selected with care</small></p></div>
+        <div><span>🧺</span><p><strong>Quality first</strong><small>Goodness in every basket</small></p></div>
+        <div><span>🚚</span><p><strong>Easy ordering</strong><small>Contact us to arrange delivery</small></p></div>
+      </div>
+    </section>
+
+    <section class="section container" id="products">
+      <div class="section-heading">
+        <div><p class="eyebrow">FROM OUR FRUIT CORNER</p><h2>Fresh picks for you</h2><p class="section-subtitle">Choose ½ kg or 1 kg for fruits. Bananas are available by half dozen or dozen.</p></div>
+        <div class="filters" aria-label="Filter fruits">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="everyday">Everyday</button>
+          <button class="filter-btn" data-filter="seasonal">Seasonal</button>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+
+    <section class="shop-showcase">
+      <div class="container showcase-grid">
+        <div class="showcase-photo">
+          <img src="https://images.unsplash.com/photo-1709261085587-3d1f288a4af9?auto=format&fit=crop&w=1400&q=85" alt="Colourful fruit display at a market stall">
+          <span class="photo-caption">A colourful fruit-market display</span>
+        </div>
+        <div class="showcase-copy">
+          <p class="eyebrow">YOUR LOCAL FRUIT SHOP</p>
+          <h2>Serving Jammikunta with freshness.</h2>
+          <p>Visit Laxmi Fruits Shop in the Kothapalli area of Jammikunta. Call or WhatsApp us to ask about today's fruit selection and prices.</p>
+          <p class="showcase-address">📍 Jammikunta, Kothapalli, Telangana 505122</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Laxmi+Fruits+Shop%2C+Jammikunta%2C+Kothapalli%2C+Telangana+505122" target="_blank" rel="noopener">Find our shop ↗</a>
+            <a class="text-link" href="tel:+916304130391">Call 63041 30391</a>
+          </div>
+          <p class="photo-disclaimer">Photo shown is a representative fruit-market image, not a verified photograph of this exact shop.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo">
+      <div class="container promo-inner"><div><p class="eyebrow">GOOD FOOD, GOOD MOOD</p><h2>Make every day a<br>little more colourful.</h2><p>Fresh fruit makes a lovely addition to your everyday table.</p></div><div class="promo-fruits">🍊 🍎 🍐 🍇</div></div>
+    </section>
+
+    <section class="section container cart-section" id="cart">
+      <div class="section-heading"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your cart</h2><p class="section-subtitle">Review your selected fruits. You can remove any item before ordering.</p></div></div>
+      <div class="cart-box">
+        <div id="cartItems" class="cart-items"><p class="empty-cart">Your cart is empty. Add some fresh fruits above!</p></div>
+        <div class="cart-bottom"><strong>Total: <span id="cartTotal">₹0</span></strong><button class="btn btn-primary" id="orderButton">Order on WhatsApp ↗</button></div>
+      </div>
+      <p class="small-print">Sample prices are included for demonstration. Please update them to your shop's current prices before publishing.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner"><a class="logo footer-logo" href="index.html">🍃 Fresh<span>Basket</span></a><p>Freshness you can feel. Goodness you can taste.</p><div><a href="about.html">About</a><a href="contact.html">Contact</a></div><small>© <span id="year"></span> Laxmi Fruits Shop. <a href="admin.html">Admin</a></small></div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
