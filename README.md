@@ -1,1 +1,1 @@
-# laxmi-fruits-shop
+Laxmi Fruits Shop website deployment update
